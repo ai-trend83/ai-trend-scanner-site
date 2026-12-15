@@ -290,6 +290,99 @@ footer a{color:#b69aff;margin:0 8px}
 </footer>
 
 <script>
+const API_BASE = "https://twilight-lab-22f9.vkazmin83.workers.dev";
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "'"
+  })[c]);
+}
+
+async function scan() {
+  const category = document.getElementById("category").value;
+  const platform = document.getElementById("platform").value;
+  const results = document.getElementById("results");
+  const button = document.querySelector('button[onclick="scan()"]');
+  const message = document.getElementById("message");
+
+  if (platform !== "youtube") {
+    message.textContent =
+      "Сейчас подключён YouTube API. TikTok и Instagram требуют отдельных источников данных.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Сканирование...";
+  message.textContent = "Загружаем реальные тренды YouTube...";
+
+  try {
+    const params = new URLSearchParams({
+      category,
+      platform
+    });
+
+    const response = await fetch(
+      `${API_BASE}/api/trends?${params}`,
+      { cache: "no-store" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || data.error || "Ошибка API");
+    }
+
+    const trends = Array.isArray(data.trends) ? data.trends : [];
+
+    results.innerHTML = trends.map(item => `
+      <article class="trend">
+        <span class="tag">YOUTUBE</span>
+        ${item.thumbnail ? `
+          <img src="${escapeHTML(item.thumbnail)}"
+               alt=""
+               style="width:100%;border-radius:10px">
+        ` : ""}
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.channel)}</p>
+        <div class="growth">
+          Просмотры: ${Number(item.views || 0).toLocaleString("ru-RU")}
+          
+
+          Лайки: ${Number(item.likes || 0).toLocaleString("ru-RU")}
+          
+
+          Комментарии: ${Number(item.comments || 0).toLocaleString("ru-RU")}
+          
+
+          Скорость: ${Number(item.viewsPerHour || 0).toLocaleString("ru-RU")} просмотров/час
+          
+
+          Trend Score: ${escapeHTML(item.trendScore)}
+        </div>
+        <a href="${escapeHTML(item.url)}"
+           target="_blank"
+           rel="noopener noreferrer">Открыть видео →</a>
+      </article>
+    `).join("");
+
+    document.getElementById("total").textContent =
+      String(trends.length).padStart(2, "0");
+
+    message.textContent =
+      `Получено ${trends.length} реальных трендов. Источник: ${data.source}`;
+
+  } catch (error) {
+    message.textContent = "Ошибка: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Сканировать тренды";
+  }
+}
+</script>
 function scan(){
   const category=document.getElementById('category').value;
   const cards=document.querySelectorAll('.trend');

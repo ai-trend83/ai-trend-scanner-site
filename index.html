@@ -1,38 +1,317 @@
-</section>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Trend Scanner — платформа аналитики трендов и вирусного контента.">
+<title>AI Trend Scanner</title>
+<style>
+:root {
+  --bg:#090912;
+  --panel:#121222;
+  --panel2:#19192c;
+  --purple:#8b5cf6;
+  --pink:#d946ef;
+  --text:#f5f3ff;
+  --muted:#9291a9;
+  --border:#29283e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+header{
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0d0d19;
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:white}
+.status{
+  border:1px solid #554080;
+  color:#c4a8ff;
+  background:#211735;
+  border-radius:20px;
+  padding:8px 13px;
+  font-size:12px;
+}
+main{max-width:1200px;margin:auto;padding:55px 25px}
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{
+  color:#bd9bff;
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(34px,6vw,57px);margin:17px 0}
+h1 span{
+  background:linear-gradient(90deg,#a78bfa,#e879f9);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.subtitle{color:var(--muted);line-height:1.7}
+.dashboard{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 15px 70px #0005;
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+.panel-head h2{font-size:20px;margin:0}
+.demo{
+  color:#fbbf24;
+  background:#352a17;
+  border:1px solid #725423;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:11px;
+}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:12px;
+  margin-bottom:25px;
+}
+select,button{
+  border-radius:10px;
+  padding:14px;
+  font-size:14px;
+}
+select{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  min-width:0;
+}
+button{
+  background:linear-gradient(110deg,var(--purple),var(--pink));
+  border:0;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+.stat{
+  padding:20px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:12px}
+.section-title{font-size:19px;margin:35px 0 17px}
+.trends{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.trend{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  transition:.2s;
+}
+.trend:hover{
+  transform:translateY(-3px);
+  border-color:var(--purple);
+}
+.tag{
+  display:inline-block;
+  color:#c4a8ff;
+  background:#30204c;
+  padding:6px 9px;
+  border-radius:7px;
+  font-size:11px;
+}
+.trend h3{font-size:17px;margin:16px 0 8px}
+.trend p{font-size:13px;color:var(--muted);line-height:1.6}
+.growth{color:#4ade80;font-size:13px;font-weight:700}
+.notice{
+  margin-top:25px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  border-top:1px solid var(--border);
+  padding-top:18px;
+}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
+footer a{color:#b69aff;margin:0 8px}
+#message{color:#c4a8ff;font-size:13px;margin-top:15px}
+max-width:700px{
+  header{padding:0 17px}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  .filters{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .trends{grid-template-columns:1fr}
+  main{padding:35px 15px}
+  .dashboard{padding:17px}
+}
+</style>
+</head>
+<body>
 
-<section id="scanner">
-<h2 class="heading">AI Trend Scanner</h2>
-<p class="sub">Предварительный интерфейс аналитической панели</p>
-<div class="panel">
-<div class="panel-head">
-<h3>🔥 Trending Now</h3>
-<span class="status">● DEMO MODE</span>
-</div>
-<div class="item">
-<div><b>AI Video Edits</b><p>Искусственный интеллект и монтаж</p></div>
-<span class="score">DEMO</span>
-</div>
-<div class="item">
-<div><b>Car Transformation</b><p>Автомобили и трансформации</p></div>
-<span class="score">DEMO</span>
-</div>
-<div class="item">
-<div><b>Gaming Moments</b><p>Игры и игровые клипы</p></div>
-<span class="score">DEMO</span>
-</div>
-<p class="notice">Демонстрационные категории. Данные не получены из TikTok.</p>
-</div>
-</section>
+<header>
+  <div class="logo">AI <span>TREND SCANNER</span></div>
+  <nav>
+    <a href="#scanner">Scanner<
+
+
+>
+    <a href="#trends">Trends</a>
+    <span class="status">● SYSTEM ONLINE</span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Artificial Intelligence Analytics</div>
+    <h1>Discover What's <span>Trending</span></h1>
+    <p class="subtitle">
+      Анализируй популярные направления, находи идеи
+
+      и открывай новые возможности для вирусного контента.
+    </p>
+  </section>
+
+  <section class="dashboard" id="scanner">
+    <div class="panel-head">
+      <h2>🔥 Trend Scanner Dashboard</h2>
+      <span class="demo">DEMO MODE</span>
+    </div>
+
+    <div class="filters">
+      <select id="category">
+        <option value="all">Все категории</option>
+        <option value="ai">AI Video & Editing</option>
+        <option value="cars">Cars & Transformation</option>
+        <option value="gaming">Gaming Moments</option>
+      </select>
+
+      <select id="platform">
+        <option value="all">Все платформы</option>
+        <option value="tiktok">TikTok</option>
+        <option value="youtube">YouTube Shorts</option>
+        <option value="instagram">Instagram Reels</option>
+      </select>
+
+      <button onclick="scan()">Сканировать тренды</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Найдено трендов</small>
+        <strong id="total">03</strong>
+      </div>
+      <div class="stat">
+        <small>Категорий</small>
+        <strong>03</strong>
+      </div>
+      <div class="stat">
+        <small>Статус системы</small>
+        <strong style="color:#4ade80">Online</strong>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="trends">Популярные направления</h2>
+    <div class="trends" id="results">
+      <article class="trend" data-category="ai">
+        <span class="tag">AI VIDEO</span>
+        <h3>AI Video Edits</h3>
+        <p>Искусственный интеллект, видеомонтаж и визуальные эффекты.</p>
+        <div class="growth">↑ Демонстрационный тренд</div>
+      </article>
+
+      <article class="trend" data-category="cars">
+        <span class="tag">AUTOMOTIVE</span>
+        <h3>Car Transformation</h3>
+        <p>Автомобили, тюнинг, восстановление и эффектные трансформации.</p>
+        <div class="growth">↑ Демонстрационный тренд</div>
+      </article>
+
+      <article class="trend" data-category="gaming">
+        <span class="tag">GAMING</span>
+        <h3>Gaming Moments</h3>
+        <p>Игровые клипы, яркие моменты и короткие игровые видео.</p>
+        <div class="growth">↑ Демонстрационный тренд</div>
+      </article>
+    </div>
+
+    <div id="message">
+      Готов к демонстрационному сканированию.
+    </div>
+
+    <div class="notice">
+      Внимание: текущая версия использует демонстрационные данные.
+      Подключение официальных API и получение реальной статистики
+      будут реализованы отдельно.
+    </div>
+  </section>
 </main>
 
 <footer>
-<p>© 2026 AI TREND SCANNER</p>
-<p>
-<a href="./privacy.md">Privacy Policy</a>
-<a href="./terms.md">Terms of Service</a>
-</p>
-<p>Independent analytics platform.</p>
+  © 2026 AI TREND SCANNER
+  <p>
+    <a href="./privacy.md">Privacy Policy</a>
+    <a href="./terms.md">Terms of Service</a>
+  </p>
+  Independent Analytics Platform
 </footer>
 
+<script>
+function scan(){
+  const category=document.getElementById('category').value;
+  const cards=document.querySelectorAll('.trend');
+  let count=0;
+
+  cards.forEach(card=>{
+    const visible=category==='all' ||
+      card.dataset.category===category;
+    card.style.display=visible?'block':'none';
+    if(visible) count++;
+  });
+
+  document.getElementById('total').textContent=
+    String(count).padStart(2,'0');
+
+  document.getElementById('message').textContent=
+    'Демонстрационное сканирование завершено. Найдено категорий: '+count;
+}
+</script>
+
 </body>
-</html>/div>
+</html>/a
+
+
+
